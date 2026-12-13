@@ -75,6 +75,7 @@ A round PCB, 120 mm across, that fits a u-blox ZED-F9P RTK receiver, a Raspberry
 | Layers | 2 (copper top and bottom, solder mask both sides, silkscreen on top) |
 | Mounting | 4 holes, plus a larger hole at the top |
 | Tool | EasyEDA 6.5.1, Gerber files exported on 2022-05-20 |
+| GND pads | Thermal relief: 0.5 mm gap, 4 spokes of 0.4 mm |
 
 Footprints and connectors on the top side, as labelled on the silkscreen:
 
@@ -91,6 +92,18 @@ Footprints and connectors on the top side, as labelled on the silkscreen:
 | `CHARGE` (`+`, `-`) | Charging input |
 | `3.3V`, `SDA`, `SCL`, `GND` | I2C header |
 | `3.3V` | 3.3 V test point |
+
+### Thermal relief
+
+The GND pads connect to the copper pour through thin spokes, so they heat up quickly and are easy to solder. In the original EasyEDA export the spokes were about 0.85 mm wide with a 0.25 mm gap, which sank too much heat. In 2026 the gap around every GND pad was widened to 0.5 mm and the spokes narrowed to 0.4 mm, on both layers, with [`tools/widen-thermal-relief.py`](tools/widen-thermal-relief.py). The script only removes copper around GND pads, so it can't create a short.
+
+If you export the Gerber files from EasyEDA again, run the script on them:
+
+```sh
+python3 tools/widen-thermal-relief.py PCB_GPS.json gerber
+```
+
+`PCB_GPS.json` is the EasyEDA project file; the script reads the GND pad positions from it.
 
 The EasyEDA layout, with the copper pour shown in red:
 
@@ -143,6 +156,7 @@ The EasyEDA layout, with the copper pour shown in red:
 
 ```
 ├── gerber/           Gerber and drill files for ordering the PCB
+├── tools/            widen-thermal-relief.py
 ├── images/
 │   ├── pcb/          Board renders (top, bottom) and the EasyEDA layout
 │   └── parts/        Photos of the parts
