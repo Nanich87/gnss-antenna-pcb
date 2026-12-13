@@ -3,7 +3,7 @@
 <a href="README.bg.md"><img src="https://img.shields.io/badge/%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8-6b7685?style=for-the-badge" alt="Български" /></a>
 <a href="README.md"><img src="https://img.shields.io/badge/English-2b7de9?style=for-the-badge" alt="English" /></a>
 
-A round PCB, 120 mm across, that fits a u-blox ZED-F9P RTK receiver, a Raspberry Pi Pico, an HC-05 Bluetooth module and a LiPo battery with its charger and boost converter inside an AT101 GNSS antenna enclosure. Designed in EasyEDA; the Gerber files are ready to order.
+A round PCB, 120 mm across, that fits a u-blox ZED-F9P RTK receiver, a Raspberry Pi Pico, an HC-05 Bluetooth module and a LiPo battery with its charger and boost converter inside an AT101 GNSS antenna enclosure. Designed in EasyEDA; the EasyEDA file and the Gerber files ready to order are both included.
 
 ![EasyEDA](https://img.shields.io/badge/EasyEDA-6.5.1-1f6feb) ![PCB](https://img.shields.io/badge/PCB-%C3%98120%20mm%2C%202%20layers-2e7d32) ![u-blox](https://img.shields.io/badge/u--blox-ZED--F9P-0b5394) ![License](https://img.shields.io/badge/license-MIT-f2a900)
 
@@ -100,10 +100,10 @@ The GND pads connect to the copper pour through thin spokes, so they heat up qui
 If you export the Gerber files from EasyEDA again, run the script on them:
 
 ```sh
-python3 tools/widen-thermal-relief.py PCB_GPS.json gerber
+python3 tools/widen-thermal-relief.py easyeda/PCB_GPS.json gerber
 ```
 
-`PCB_GPS.json` is the EasyEDA project file; the script reads the GND pad positions from it.
+[`easyeda/PCB_GPS.json`](easyeda/PCB_GPS.json) is the EasyEDA PCB file; the script reads the GND pad positions from it.
 
 The EasyEDA layout, with the copper pour shown in red:
 
@@ -155,6 +155,7 @@ The EasyEDA layout, with the copper pour shown in red:
 ## Repository layout
 
 ```
+├── easyeda/          PCB_GPS.json, the EasyEDA (Standard) PCB file
 ├── gerber/           Gerber and drill files for ordering the PCB
 ├── tools/            widen-thermal-relief.py
 ├── images/

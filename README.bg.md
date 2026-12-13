@@ -3,7 +3,7 @@
 <a href="README.bg.md"><img src="https://img.shields.io/badge/%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8-2b7de9?style=for-the-badge" alt="Български" /></a>
 <a href="README.md"><img src="https://img.shields.io/badge/English-6b7685?style=for-the-badge" alt="English" /></a>
 
-Кръгла платка с диаметър 120 mm, която събира в корпус на GNSS антена AT101 RTK приемник u-blox ZED-F9P, Raspberry Pi Pico, Bluetooth модул HC-05 и LiPo батерия със зарядно и повишаващ преобразувател. Проектирана е в EasyEDA; Gerber файловете са готови за поръчка.
+Кръгла платка с диаметър 120 mm, която събира в корпус на GNSS антена AT101 RTK приемник u-blox ZED-F9P, Raspberry Pi Pico, Bluetooth модул HC-05 и LiPo батерия със зарядно и повишаващ преобразувател. Проектирана е в EasyEDA; включени са файлът от EasyEDA и готовите за поръчка Gerber файлове.
 
 ![EasyEDA](https://img.shields.io/badge/EasyEDA-6.5.1-1f6feb) ![PCB](https://img.shields.io/badge/PCB-%C3%98120%20mm%2C%202%20layers-2e7d32) ![u-blox](https://img.shields.io/badge/u--blox-ZED--F9P-0b5394) ![License](https://img.shields.io/badge/license-MIT-f2a900)
 
@@ -100,10 +100,10 @@ GND изводите са свързани с медната запълнка с
 Ако експортирате Gerber файловете от EasyEDA наново, пуснете скрипта върху тях:
 
 ```sh
-python3 tools/widen-thermal-relief.py PCB_GPS.json gerber
+python3 tools/widen-thermal-relief.py easyeda/PCB_GPS.json gerber
 ```
 
-`PCB_GPS.json` е файлът на проекта в EasyEDA; скриптът чете от него местата на GND изводите.
+[`easyeda/PCB_GPS.json`](easyeda/PCB_GPS.json) е файлът на платката в EasyEDA; скриптът чете от него местата на GND изводите.
 
 Платката в EasyEDA, с медната запълнка в червено:
 
@@ -155,6 +155,7 @@ python3 tools/widen-thermal-relief.py PCB_GPS.json gerber
 ## Структура на хранилището
 
 ```
+├── easyeda/          PCB_GPS.json, файлът на платката в EasyEDA (Standard)
 ├── gerber/           Gerber файлове и файлове за пробиване за поръчка на платката
 ├── tools/            widen-thermal-relief.py
 ├── images/
