@@ -97,6 +97,17 @@ Footprints and connectors on the top side, as labelled on the silkscreen:
 
 The GND pads connect to the copper pour through thin spokes, so they heat up quickly and are easy to solder. In the original EasyEDA export the spokes were about 0.85 mm wide with a 0.25 mm gap, which sank too much heat. In 2026 the gap around every GND pad was widened to 0.5 mm and the spokes narrowed to 0.4 mm, on both layers, with [`tools/widen-thermal-relief.py`](tools/widen-thermal-relief.py). The script only removes copper around GND pads, so it can't create a short.
 
+<table>
+  <tr>
+    <td align="center"><img src="images/pcb/thermal-relief-before.png" alt="Before: 0.25 mm gap, ~0.85 mm spokes" width="260" /></td>
+    <td align="center"><img src="images/pcb/thermal-relief-after.png" alt="After: 0.5 mm gap, 0.4 mm spokes" width="260" /></td>
+  </tr>
+  <tr>
+    <td align="center">Before: 0.25 mm gap, ~0.85 mm spokes</td>
+    <td align="center">After: 0.5 mm gap, 0.4 mm spokes</td>
+  </tr>
+</table>
+
 If you export the Gerber files from EasyEDA again, run the script on them:
 
 ```sh
@@ -105,7 +116,7 @@ python3 tools/widen-thermal-relief.py easyeda/PCB_GPS.json gerber
 
 [`easyeda/PCB_GPS.json`](easyeda/PCB_GPS.json) is the EasyEDA PCB file; the script reads the GND pad positions from it.
 
-The EasyEDA layout, with the copper pour shown in red:
+The EasyEDA layout, with the copper pour shown in red (a screenshot from before the thermal-relief change):
 
 ![EasyEDA layout](images/pcb/easyeda-layout.png "EasyEDA layout")
 

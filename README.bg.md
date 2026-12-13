@@ -97,6 +97,17 @@
 
 GND изводите са свързани с медната запълнка с тънки спици, затова загряват бързо и лесно се запояват. В оригиналния експорт от EasyEDA спиците бяха широки около 0,85 mm, а празнината 0,25 mm, и запълнката отнемаше твърде много топлина. През 2026 г. празнината около всеки GND извод е разширена на 0,5 mm, а спиците са стеснени на 0,4 mm, и на двата слоя, със скрипта [`tools/widen-thermal-relief.py`](tools/widen-thermal-relief.py). Скриптът само маха мед около GND изводите, затова не може да направи късо съединение.
 
+<table>
+  <tr>
+    <td align="center"><img src="images/pcb/thermal-relief-before.png" alt="Преди: празнина 0,25 mm, спици ~0,85 mm" width="260" /></td>
+    <td align="center"><img src="images/pcb/thermal-relief-after.png" alt="След: празнина 0,5 mm, спици 0,4 mm" width="260" /></td>
+  </tr>
+  <tr>
+    <td align="center">Преди: празнина 0,25 mm, спици ~0,85 mm</td>
+    <td align="center">След: празнина 0,5 mm, спици 0,4 mm</td>
+  </tr>
+</table>
+
 Ако експортирате Gerber файловете от EasyEDA наново, пуснете скрипта върху тях:
 
 ```sh
@@ -105,7 +116,7 @@ python3 tools/widen-thermal-relief.py easyeda/PCB_GPS.json gerber
 
 [`easyeda/PCB_GPS.json`](easyeda/PCB_GPS.json) е файлът на платката в EasyEDA; скриптът чете от него местата на GND изводите.
 
-Платката в EasyEDA, с медната запълнка в червено:
+Платката в EasyEDA, с медната запълнка в червено (екранна снимка отпреди промяната на термичните връзки):
 
 ![Платката в EasyEDA](images/pcb/easyeda-layout.png "Платката в EasyEDA")
 
