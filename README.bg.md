@@ -1,0 +1,158 @@
+# GNSS Antenna PCB
+
+<a href="README.bg.md"><img src="https://img.shields.io/badge/%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8-2b7de9?style=for-the-badge" alt="Български" /></a>
+<a href="README.md"><img src="https://img.shields.io/badge/English-6b7685?style=for-the-badge" alt="English" /></a>
+
+Кръгла платка с диаметър 120 mm, която събира в корпус на GNSS антена AT101 RTK приемник u-blox ZED-F9P, Raspberry Pi Pico, Bluetooth модул HC-05 и LiPo батерия със зарядно и повишаващ преобразувател. Проектирана е в EasyEDA; Gerber файловете са готови за поръчка.
+
+![EasyEDA](https://img.shields.io/badge/EasyEDA-6.5.1-1f6feb) ![PCB](https://img.shields.io/badge/PCB-%C3%98120%20mm%2C%202%20layers-2e7d32) ![u-blox](https://img.shields.io/badge/u--blox-ZED--F9P-0b5394) ![License](https://img.shields.io/badge/license-MIT-f2a900)
+
+<table>
+  <tr>
+    <td align="center"><img src="images/pcb/pcb-top.png" alt="Платката отгоре" width="360" /></td>
+    <td align="center"><img src="images/pcb/pcb-bottom.png" alt="Платката отдолу" width="360" /></td>
+  </tr>
+  <tr>
+    <td align="center">Отгоре</td>
+    <td align="center">Отдолу</td>
+  </tr>
+</table>
+
+## Съдържание
+
+- [Части](#части)
+- [Платката](#платката)
+- [Поръчка на платката](#поръчка-на-платката)
+- [Подробности за частите](#подробности-за-частите)
+- [Структура на хранилището](#структура-на-хранилището)
+- [Лиценз](#лиценз)
+
+## Части
+
+<table>
+  <tr>
+    <td align="center"><img src="images/parts/zed-f9p.jpg" alt="Платка u-blox ZED-F9P" width="150" /></td>
+    <td align="center"><img src="images/parts/gnss-antenna.jpg" alt="GNSS антена MultiPatch" width="150" /></td>
+    <td align="center"><img src="images/parts/raspberry-pi-pico.jpg" alt="Raspberry Pi Pico" width="150" /></td>
+    <td align="center"><img src="images/parts/hc-05.jpg" alt="HC-05" width="150" /></td>
+  </tr>
+  <tr>
+    <td align="center">Платка u-blox ZED-F9P</td>
+    <td align="center">GNSS антена MultiPatch</td>
+    <td align="center">Raspberry Pi Pico</td>
+    <td align="center">Bluetooth HC-05</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/parts/tp4056.jpg" alt="TP4056" width="150" /></td>
+    <td align="center"><img src="images/parts/dm31-10w05s-dc-dc.jpg" alt="DM31-10W05S" width="150" /></td>
+    <td align="center"><img src="images/parts/at101-enclosure.jpg" alt="Корпус AT101" width="150" /></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td align="center">Зарядно TP4056</td>
+    <td align="center">Повишаващ преобразувател DM31-10W05S</td>
+    <td align="center">Корпус AT101</td>
+    <td></td>
+  </tr>
+</table>
+
+| Част | Роля |
+|---|---|
+| Платка u-blox ZED-F9P | Многочестотен RTK GNSS приемник |
+| Антена MultiPatch за GPS L1/L2/L5, GLONASS G1/G2, BeiDou, Galileo | Антена, 55 × 55 mm, кабел с UF.L (IPEX) |
+| Raspberry Pi Pico | Микроконтролер |
+| HC-05 | Bluetooth модул за серийна връзка |
+| TP4056 | Модул за зареждане на LiPo |
+| DM31-10W05S | DC-DC повишаващ преобразувател |
+| LiPo батерия 3,7 V | Захранване |
+| Корпус AT101 GPS shell | Кутия |
+
+## Платката
+
+| | |
+|---|---|
+| Форма | Кръгла, Ø120 mm |
+| Слоеве | 2 (мед отгоре и отдолу, спояваща маска от двете страни, надписи отгоре) |
+| Закрепване | 4 отвора и един по-голям отвор горе |
+| Програма | EasyEDA 6.5.1, Gerber файлове от 20.05.2022 |
+
+Места за части и изводи отгоре, според надписите на платката:
+
+| Надпис | Какво се слага там |
+|---|---|
+| `u-blox`, `GPS` | Платката ZED-F9P, гребен 2 × 7 (2,54 mm) |
+| `GY-GPSV3` | 4-изводен гребен за GPS модул GY-GPSV3 |
+| `PICO` (`U2`) | Raspberry Pi Pico |
+| `HC-05`, `KEY` | Bluetooth модул HC-05 и неговият извод KEY |
+| `TP4056` (`B+`, `B-`, `OUT+`, `OUT-`, `+IN`, `-IN`) | Модулът за зареждане |
+| `DC-DC` (`VIN+`, `VIN-`, `VOUT+`, `VOUT-`) | Повишаващият преобразувател |
+| `BATTERY` (`B+`, `B-`) | LiPo батерията |
+| `SWITCH` | Ключ за захранването |
+| `CHARGE` (`+`, `-`) | Вход за зареждане |
+| `3.3V`, `SDA`, `SCL`, `GND` | I2C гребен |
+| `3.3V` | Контролна точка 3,3 V |
+
+Платката в EasyEDA, с медната запълнка в червено:
+
+![Платката в EasyEDA](images/pcb/easyeda-layout.png "Платката в EasyEDA")
+
+## Поръчка на платката
+
+1. Архивирайте в zip съдържанието на папката [`gerber`](gerber).
+2. Качете архива при производител на платки, например JLCPCB. Вижте и ръководството на EasyEDA: [Order PCB](https://docs.easyeda.com/en/PCB/Order-PCB).
+3. Изберете 2 слоя. Производителят взима размера, 120 × 120 mm, от контура на платката.
+
+| Файл | Слой |
+|---|---|
+| `Gerber_TopLayer.GTL` | Мед отгоре |
+| `Gerber_BottomLayer.GBL` | Мед отдолу |
+| `Gerber_TopSolderMaskLayer.GTS` | Спояваща маска отгоре |
+| `Gerber_BottomSolderMaskLayer.GBS` | Спояваща маска отдолу |
+| `Gerber_TopSilkscreenLayer.GTO` | Надписи отгоре |
+| `Gerber_TopPasteMaskLayer.GTP` | Маска за паста отгоре |
+| `Gerber_BoardOutlineLayer.GKO` | Контур на платката |
+| `Gerber_MechanicalLayer.GML` | Механичен слой |
+| `Drill_PTH_Through.DRL` | Метализирани отвори |
+| `Drill_NPTH_Through.DRL` | Неметализирани отвори |
+
+## Подробности за частите
+
+### Платка u-blox ZED-F9P
+
+- Вграден нискошумов стабилизатор 3,3 V
+- Интерфейси USB, I2C (SDA, SCL), SPI и 2 UART (TX, RX)
+- UF.L (IPEX) конектори за антена в края на платката
+- Светодиоди за time pulse, GEO и RTK (с извод за всеки)
+- Батерия за поддържане на паметта
+- 14 отвора със стъпка 2,54 mm
+- 35 × 23 mm без SMA конектора, 4 g
+- Работи с u-center, програмата на u-blox за настройка и проверка
+
+### Високоточна GNSS антена MultiPatch
+
+| | |
+|---|---|
+| Честоти | GPS L1/L2/L5, GLONASS G1/G2, Galileo E1/E2/E5A/E5B/E6, BeiDou B1/B1-2/B2/B3 |
+| Усилване | 38 dB |
+| Кабел | 20 cm, конектор UF.L (IPEX) |
+| Размер, тегло | 55 × 55 mm, 85 g |
+| Температура | от −40 до +85 °C |
+| Други | Предназначена за вграждане, отговаря на RoHS |
+
+## Структура на хранилището
+
+```
+├── gerber/           Gerber файлове и файлове за пробиване за поръчка на платката
+├── images/
+│   ├── pcb/          Изображения на платката (отгоре, отдолу) и проектът в EasyEDA
+│   └── parts/        Снимки на частите
+├── LICENSE
+├── README.md         Английска версия
+└── README.bg.md      Този файл
+```
+
+Изображенията на платката в `images/pcb` са генерирани от Gerber файловете.
+
+## Лиценз
+
+[MIT](LICENSE)

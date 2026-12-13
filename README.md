@@ -1,72 +1,158 @@
 # GNSS Antenna PCB
 
-![EasyEDA](https://github.com/Nanich87/gnss-antenna-pcb/blob/main/easyeda.png "EasyEDA")
+<a href="README.bg.md"><img src="https://img.shields.io/badge/%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8-6b7685?style=for-the-badge" alt="Български" /></a>
+<a href="README.md"><img src="https://img.shields.io/badge/English-2b7de9?style=for-the-badge" alt="English" /></a>
+
+A round PCB, 120 mm across, that fits a u-blox ZED-F9P RTK receiver, a Raspberry Pi Pico, an HC-05 Bluetooth module and a LiPo battery with its charger and boost converter inside an AT101 GNSS antenna enclosure. Designed in EasyEDA; the Gerber files are ready to order.
+
+![EasyEDA](https://img.shields.io/badge/EasyEDA-6.5.1-1f6feb) ![PCB](https://img.shields.io/badge/PCB-%C3%98120%20mm%2C%202%20layers-2e7d32) ![u-blox](https://img.shields.io/badge/u--blox-ZED--F9P-0b5394) ![License](https://img.shields.io/badge/license-MIT-f2a900)
+
+<table>
+  <tr>
+    <td align="center"><img src="images/pcb/pcb-top.png" alt="PCB, top" width="360" /></td>
+    <td align="center"><img src="images/pcb/pcb-bottom.png" alt="PCB, bottom" width="360" /></td>
+  </tr>
+  <tr>
+    <td align="center">Top</td>
+    <td align="center">Bottom</td>
+  </tr>
+</table>
+
+## Contents
+
+- [Parts](#parts)
+- [The board](#the-board)
+- [Ordering the PCB](#ordering-the-pcb)
+- [Part details](#part-details)
+- [Repository layout](#repository-layout)
+- [License](#license)
 
 ## Parts
 
-* u-blox ZED-F9P
-* GPS L1/L2/L5, Glonass G1/G2, BDS, Galileo MultiPatch High Precision GNSS antenna
-* Raspberry Pi Pico
-* Bluetooth HC-05
-* Battery Charging Module / TP4056
-* DC-DC Booster Power Supply Module / DM31-10W05S
-* Shell / Enclosure
-* 3.7v LiPo Battery
+<table>
+  <tr>
+    <td align="center"><img src="images/parts/zed-f9p.jpg" alt="u-blox ZED-F9P board" width="150" /></td>
+    <td align="center"><img src="images/parts/gnss-antenna.jpg" alt="MultiPatch GNSS antenna" width="150" /></td>
+    <td align="center"><img src="images/parts/raspberry-pi-pico.jpg" alt="Raspberry Pi Pico" width="150" /></td>
+    <td align="center"><img src="images/parts/hc-05.jpg" alt="HC-05" width="150" /></td>
+  </tr>
+  <tr>
+    <td align="center">u-blox ZED-F9P board</td>
+    <td align="center">MultiPatch GNSS antenna</td>
+    <td align="center">Raspberry Pi Pico</td>
+    <td align="center">HC-05 Bluetooth</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/parts/tp4056.jpg" alt="TP4056" width="150" /></td>
+    <td align="center"><img src="images/parts/dm31-10w05s-dc-dc.jpg" alt="DM31-10W05S" width="150" /></td>
+    <td align="center"><img src="images/parts/at101-enclosure.jpg" alt="AT101 enclosure" width="150" /></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td align="center">TP4056 charger</td>
+    <td align="center">DM31-10W05S boost converter</td>
+    <td align="center">AT101 enclosure</td>
+    <td></td>
+  </tr>
+</table>
 
-### u-blox ZED-F9P
+| Part | Role |
+|---|---|
+| u-blox ZED-F9P board | Multi-band RTK GNSS receiver |
+| GPS L1/L2/L5, GLONASS G1/G2, BeiDou, Galileo MultiPatch antenna | Antenna, 55 × 55 mm, UF.L (IPEX) cable |
+| Raspberry Pi Pico | Microcontroller |
+| HC-05 | Bluetooth serial module |
+| TP4056 | LiPo charging module |
+| DM31-10W05S | DC-DC boost converter |
+| 3.7 V LiPo battery | Power |
+| AT101 GPS shell | Enclosure |
 
-![u-blox ZED-F9P](https://github.com/Nanich87/gnss-antenna-pcb/blob/main/u-blox-zed-f9p.jpg "u-blox ZED-F9P")
+## The board
 
-#### ZED-F9P Features
+| | |
+|---|---|
+| Shape | Round, Ø120 mm |
+| Layers | 2 (copper top and bottom, solder mask both sides, silkscreen on top) |
+| Mounting | 4 holes, plus a larger hole at the top |
+| Tool | EasyEDA 6.5.1, Gerber files exported on 2022-05-20 |
 
-* On-board low noise 3.3V voltage regulator
-* USB, I2C (SDA,SCL), SPI and 2 Uart (Tx,Rx) interface
-* UF.L (IPEX) edge antenna connectors
-* u-center GPS Evaluation Software
-* Extensive visualization and evaluation features
-* 2 TTL UART port, 1 I2C port, 1 USB port 1 SPI
-* Time pulse LED, GEO LED, RTK LED (PIN for each LED)
-* Backup battery
-* Dimensions: 35x23 mm without SMA
-* Weight 4 gram
-* Fully assembled and ready to use
-* 14 Holes with pitch 2.54mm
+Footprints and connectors on the top side, as labelled on the silkscreen:
 
-### MultiPatch High Precision GNSS antenna
+| Label | What goes there |
+|---|---|
+| `u-blox`, `GPS` | ZED-F9P board, 2 × 7 header (2.54 mm) |
+| `GY-GPSV3` | 4-pin header for a GY-GPSV3 GPS module |
+| `PICO` (`U2`) | Raspberry Pi Pico |
+| `HC-05`, `KEY` | HC-05 Bluetooth module and its KEY pin |
+| `TP4056` (`B+`, `B-`, `OUT+`, `OUT-`, `+IN`, `-IN`) | Charging module |
+| `DC-DC` (`VIN+`, `VIN-`, `VOUT+`, `VOUT-`) | Boost converter |
+| `BATTERY` (`B+`, `B-`) | LiPo battery |
+| `SWITCH` | Power switch |
+| `CHARGE` (`+`, `-`) | Charging input |
+| `3.3V`, `SDA`, `SCL`, `GND` | I2C header |
+| `3.3V` | 3.3 V test point |
 
-![MultiPatch High Precision GNSS antenna](https://github.com/Nanich87/gnss-antenna-pcb/blob/main/gnss-antenna.jpg "MultiPatch High Precision GNSS antenna")
+The EasyEDA layout, with the copper pour shown in red:
 
-#### Antenna Features
+![EasyEDA layout](images/pcb/easyeda-layout.png "EasyEDA layout")
 
-* Designed for integration
-* GPS L1/L2/L5
-* GLONASS G1/G2
-* Galileo E1/E2/E5A/E5B/E6
-* BeiDou B1/B1-2/B2/B3
-* High Gain (38dB)
-* Cable: 20cm
-* Connector: UF.L (Ipex)
-* Dimensions: 55x55 mm
-* RoHS Compliant
-* Weight 85gr
-* Operational Temperature -40 +85C
+## Ordering the PCB
 
-### Raspberry Pi Pico
+1. Zip the contents of the [`gerber`](gerber) folder.
+2. Upload the zip to a PCB maker, for example JLCPCB. See also EasyEDA's guide: [Order PCB](https://docs.easyeda.com/en/PCB/Order-PCB).
+3. Choose 2 layers. The maker reads the size, 120 × 120 mm, from the board outline.
 
-![Raspberry Pi Pico](https://github.com/Nanich87/gnss-antenna-pcb/blob/main/Raspberry-Pi-Pico.jpeg "Raspberry Pi Pico")
+| File | Layer |
+|---|---|
+| `Gerber_TopLayer.GTL` | Top copper |
+| `Gerber_BottomLayer.GBL` | Bottom copper |
+| `Gerber_TopSolderMaskLayer.GTS` | Top solder mask |
+| `Gerber_BottomSolderMaskLayer.GBS` | Bottom solder mask |
+| `Gerber_TopSilkscreenLayer.GTO` | Top silkscreen |
+| `Gerber_TopPasteMaskLayer.GTP` | Top paste mask |
+| `Gerber_BoardOutlineLayer.GKO` | Board outline |
+| `Gerber_MechanicalLayer.GML` | Mechanical layer |
+| `Drill_PTH_Through.DRL` | Plated holes |
+| `Drill_NPTH_Through.DRL` | Non-plated holes |
 
-### HC-05
+## Part details
 
-![HC-05](https://github.com/Nanich87/gnss-antenna-pcb/blob/main/HC-05.jpeg "HC-05")
+### u-blox ZED-F9P board
 
-### TP4056
+- On-board low-noise 3.3 V voltage regulator
+- USB, I2C (SDA, SCL), SPI and 2 UART (TX, RX) interfaces
+- UF.L (IPEX) edge antenna connectors
+- Time pulse, GEO and RTK LEDs (a pin for each LED)
+- Backup battery
+- 14 holes with 2.54 mm pitch
+- 35 × 23 mm without the SMA connector, 4 g
+- Works with u-center, u-blox's evaluation software
 
-![Battery Charging Module / TP4056](https://github.com/Nanich87/gnss-antenna-pcb/blob/main/TP4056.jpg "Battery Charging Module / TP4056")
+### MultiPatch high-precision GNSS antenna
 
-### DM31-10W05S
+| | |
+|---|---|
+| Bands | GPS L1/L2/L5, GLONASS G1/G2, Galileo E1/E2/E5A/E5B/E6, BeiDou B1/B1-2/B2/B3 |
+| Gain | 38 dB |
+| Cable | 20 cm, UF.L (IPEX) connector |
+| Size, weight | 55 × 55 mm, 85 g |
+| Temperature | −40 to +85 °C |
+| Other | Designed for integration, RoHS compliant |
 
-![DC-DC Booster Power Supply Module / DM31-10W05S](https://github.com/Nanich87/gnss-antenna-pcb/blob/main/DC-DC-Booster-Power-Supply-Module.jpg "DC-DC Booster Power Supply Module / DM31-10W05S")
+## Repository layout
 
-### Shell / Enclosure
+```
+├── gerber/           Gerber and drill files for ordering the PCB
+├── images/
+│   ├── pcb/          Board renders (top, bottom) and the EasyEDA layout
+│   └── parts/        Photos of the parts
+├── LICENSE
+├── README.md         This file
+└── README.bg.md      Bulgarian version
+```
 
-![AT101 GPS Shell](https://github.com/Nanich87/gnss-antenna-pcb/blob/main/AT101-GPS-Shell.webp "AT101 GPS Shell")
+The PCB renders in `images/pcb` were made from the Gerber files.
+
+## License
+
+[MIT](LICENSE)
