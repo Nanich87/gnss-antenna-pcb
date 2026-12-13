@@ -3,7 +3,7 @@
 <a href="README.bg.md"><img src="https://img.shields.io/badge/%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8-2b7de9?style=for-the-badge" alt="Български" /></a>
 <a href="README.md"><img src="https://img.shields.io/badge/English-6b7685?style=for-the-badge" alt="English" /></a>
 
-Кръгла платка с диаметър 120 mm, която събира в корпус на GNSS антена AT101 RTK приемник u-blox ZED-F9P, Raspberry Pi Pico, Bluetooth модул HC-05 и LiPo батерия със зарядно и повишаващ преобразувател. Проектирана е в EasyEDA; включени са файлът от EasyEDA и готовите за поръчка Gerber файлове.
+Кръгла платка с диаметър 120 mm, която събира в корпус на GNSS антена AT101 RTK приемник u-blox ZED-F9P, Raspberry Pi Pico, Bluetooth модул HC-05 и LiPo батерия със зарядно и повишаващ преобразувател. Проектирана е в EasyEDA; включени са схемата и платката от EasyEDA и готовите за поръчка Gerber файлове.
 
 ![EasyEDA](https://img.shields.io/badge/EasyEDA-6.5.1-1f6feb) ![PCB](https://img.shields.io/badge/PCB-%C3%98120%20mm%2C%202%20layers-2e7d32) ![u-blox](https://img.shields.io/badge/u--blox-ZED--F9P-0b5394) ![License](https://img.shields.io/badge/license-MIT-f2a900)
 
@@ -22,6 +22,7 @@
 
 - [Части](#части)
 - [Платката](#платката)
+- [Свързване](#свързване)
 - [Поръчка на платката](#поръчка-на-платката)
 - [Подробности за частите](#подробности-за-частите)
 - [Структура на хранилището](#структура-на-хранилището)
@@ -120,6 +121,42 @@ python3 tools/widen-thermal-relief.py easyeda/PCB_GPS.json gerber
 
 ![Платката в EasyEDA](images/pcb/easyeda-layout.png "Платката в EasyEDA")
 
+## Свързване
+
+По мрежите във файловете от EasyEDA (схема [`easyeda/GPS.json`](easyeda/GPS.json), платка [`easyeda/PCB_GPS.json`](easyeda/PCB_GPS.json)). Номерата на изводите са физическите изводи на Raspberry Pi Pico.
+
+```
+ LiPo ── TP4056 ── SWITCH ── DC-DC ──► 5 V ──┬── Pico VBUS
+          ▲                                  ├── платката ZED-F9P
+       CHARGE                                └── гребенът GY-GPSV3
+                     Pico 3V3(OUT) ──► HC-05, извод 3.3V
+
+ ZED-F9P / GY-GPSV3 ◄── UART0 ──► Pico ◄── UART1 ──► HC-05 Bluetooth
+                                    └──── I2C1 ────► гребен SDA/SCL
+```
+
+| Сигнал | Raspberry Pi Pico | Свързан с |
+|---|---|---|
+| UART на приемника | извод 21, GP16 (UART0 TX) | гребен `GPS` извод 11, `GY-GPSV3` извод 3 |
+| UART на приемника | извод 22, GP17 (UART0 RX) | гребен `GPS` извод 13, `GY-GPSV3` извод 2 |
+| UART на Bluetooth | извод 6, GP4 (UART1 TX) | HC-05 извод 2 (RXD) |
+| UART на Bluetooth | извод 7, GP5 (UART1 RX) | HC-05 извод 1 (TXD) |
+| I2C | извод 24, GP18 (I2C1 SDA) | площадка `SDA` |
+| I2C | извод 25, GP19 (I2C1 SCL) | площадка `SCL` |
+| 5 V | извод 40, VBUS | DC-DC `VOUT+`, гребен `GPS` извод 2, `GY-GPSV3` извод 4 |
+| 3,3 V | извод 36, 3V3(OUT) | HC-05 извод 12 (VCC), площадка `3.3V` |
+| GND | изводи 3, 8, 13, 18, 23, 28, 38 | Медната запълнка: `GPS` извод 1, `GY-GPSV3` извод 1, HC-05 изводи 13 и 21, TP4056, DC-DC, `CHARGE` − |
+
+Захранване:
+
+| От | Към |
+|---|---|
+| `BATTERY` + / − | TP4056 `B+` / `B-` |
+| `CHARGE` + | TP4056 `+IN` |
+| TP4056 `OUT+` | `SWITCH` |
+| `SWITCH` | DC-DC `VIN+` |
+| HC-05 извод 34 (KEY) | площадка `KEY` |
+
 ## Поръчка на платката
 
 1. Архивирайте в zip съдържанието на папката [`gerber`](gerber).
@@ -166,7 +203,7 @@ python3 tools/widen-thermal-relief.py easyeda/PCB_GPS.json gerber
 ## Структура на хранилището
 
 ```
-├── easyeda/          PCB_GPS.json, файлът на платката в EasyEDA (Standard)
+├── easyeda/          GPS.json (схема) и PCB_GPS.json (платка), файлове от EasyEDA Standard
 ├── gerber/           Gerber файлове и файлове за пробиване за поръчка на платката
 ├── tools/            widen-thermal-relief.py
 ├── images/

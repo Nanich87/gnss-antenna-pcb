@@ -3,7 +3,7 @@
 <a href="README.bg.md"><img src="https://img.shields.io/badge/%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8-6b7685?style=for-the-badge" alt="Български" /></a>
 <a href="README.md"><img src="https://img.shields.io/badge/English-2b7de9?style=for-the-badge" alt="English" /></a>
 
-A round PCB, 120 mm across, that fits a u-blox ZED-F9P RTK receiver, a Raspberry Pi Pico, an HC-05 Bluetooth module and a LiPo battery with its charger and boost converter inside an AT101 GNSS antenna enclosure. Designed in EasyEDA; the EasyEDA file and the Gerber files ready to order are both included.
+A round PCB, 120 mm across, that fits a u-blox ZED-F9P RTK receiver, a Raspberry Pi Pico, an HC-05 Bluetooth module and a LiPo battery with its charger and boost converter inside an AT101 GNSS antenna enclosure. Designed in EasyEDA; the EasyEDA schematic and PCB and the Gerber files ready to order are all included.
 
 ![EasyEDA](https://img.shields.io/badge/EasyEDA-6.5.1-1f6feb) ![PCB](https://img.shields.io/badge/PCB-%C3%98120%20mm%2C%202%20layers-2e7d32) ![u-blox](https://img.shields.io/badge/u--blox-ZED--F9P-0b5394) ![License](https://img.shields.io/badge/license-MIT-f2a900)
 
@@ -22,6 +22,7 @@ A round PCB, 120 mm across, that fits a u-blox ZED-F9P RTK receiver, a Raspberry
 
 - [Parts](#parts)
 - [The board](#the-board)
+- [Wiring](#wiring)
 - [Ordering the PCB](#ordering-the-pcb)
 - [Part details](#part-details)
 - [Repository layout](#repository-layout)
@@ -120,6 +121,42 @@ The EasyEDA layout, with the copper pour shown in red (a screenshot from before 
 
 ![EasyEDA layout](images/pcb/easyeda-layout.png "EasyEDA layout")
 
+## Wiring
+
+From the nets in the EasyEDA files ([`easyeda/GPS.json`](easyeda/GPS.json) schematic, [`easyeda/PCB_GPS.json`](easyeda/PCB_GPS.json) PCB). Pin numbers are the Raspberry Pi Pico's physical pins.
+
+```
+ LiPo ── TP4056 ── SWITCH ── DC-DC boost ──► 5 V ──┬── Pico VBUS
+          ▲                                        ├── ZED-F9P board
+       CHARGE                                      └── GY-GPSV3 header
+                     Pico 3V3(OUT) ──► HC-05, 3.3V pad
+
+ ZED-F9P / GY-GPSV3 ◄── UART0 ──► Pico ◄── UART1 ──► HC-05 Bluetooth
+                                    └──── I2C1 ────► SDA/SCL header
+```
+
+| Signal | Raspberry Pi Pico | Connected to |
+|---|---|---|
+| Receiver UART | pin 21, GP16 (UART0 TX) | `GPS` header pin 11, `GY-GPSV3` pin 3 |
+| Receiver UART | pin 22, GP17 (UART0 RX) | `GPS` header pin 13, `GY-GPSV3` pin 2 |
+| Bluetooth UART | pin 6, GP4 (UART1 TX) | HC-05 pin 2 (RXD) |
+| Bluetooth UART | pin 7, GP5 (UART1 RX) | HC-05 pin 1 (TXD) |
+| I2C | pin 24, GP18 (I2C1 SDA) | `SDA` pad |
+| I2C | pin 25, GP19 (I2C1 SCL) | `SCL` pad |
+| 5 V | pin 40, VBUS | DC-DC `VOUT+`, `GPS` header pin 2, `GY-GPSV3` pin 4 |
+| 3.3 V | pin 36, 3V3(OUT) | HC-05 pin 12 (VCC), `3.3V` pad |
+| GND | pins 3, 8, 13, 18, 23, 28, 38 | Ground pour: `GPS` pin 1, `GY-GPSV3` pin 1, HC-05 pins 13 and 21, TP4056, DC-DC, `CHARGE` − |
+
+Power path:
+
+| From | To |
+|---|---|
+| `BATTERY` + / − | TP4056 `B+` / `B-` |
+| `CHARGE` + | TP4056 `+IN` |
+| TP4056 `OUT+` | `SWITCH` |
+| `SWITCH` | DC-DC `VIN+` |
+| HC-05 pin 34 (KEY) | `KEY` pad |
+
 ## Ordering the PCB
 
 1. Zip the contents of the [`gerber`](gerber) folder.
@@ -166,7 +203,7 @@ The EasyEDA layout, with the copper pour shown in red (a screenshot from before 
 ## Repository layout
 
 ```
-├── easyeda/          PCB_GPS.json, the EasyEDA (Standard) PCB file
+├── easyeda/          GPS.json (schematic) and PCB_GPS.json (PCB), EasyEDA Standard files
 ├── gerber/           Gerber and drill files for ordering the PCB
 ├── tools/            widen-thermal-relief.py
 ├── images/
