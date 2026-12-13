@@ -23,6 +23,7 @@ A round PCB, 120 mm across, that fits a u-blox ZED-F9P RTK receiver, a Raspberry
 - [Parts](#parts)
 - [The board](#the-board)
 - [Wiring](#wiring)
+- [Firmware](#firmware)
 - [Ordering the PCB](#ordering-the-pcb)
 - [Part details](#part-details)
 - [Repository layout](#repository-layout)
@@ -157,6 +158,29 @@ Power path:
 | `SWITCH` | DC-DC `VIN+` |
 | HC-05 pin 34 (KEY) | `KEY` pad |
 
+## Firmware
+
+[`firmware/main.py`](firmware/main.py) is a MicroPython program for the Pico that turns the board into a Bluetooth GNSS receiver. It forwards everything the ZED-F9P sends (NMEA, UBX) to the HC-05, and everything that arrives over Bluetooth (RTCM corrections, UBX commands) back to the receiver. A phone app such as SW Maps or Lefebure NTRIP Client can then use it as a Bluetooth GPS and send it NTRIP corrections for RTK. The Pico's LED blinks while data flows.
+
+> The firmware was written in 2026 for this board and checked with a simulation, but not yet on real hardware.
+
+Both serial links run at **115200 baud**. The modules ship at other speeds, so set them once:
+
+1. **ZED-F9P:** in u-center, set UART1 to 115200 baud, and save the configuration to the receiver.
+2. **HC-05:** with the board off, connect the `KEY` pad to the `3.3V` pad with a wire and power on; the HC-05 starts in AT command mode. Run [`firmware/hc05_setup.py`](firmware/hc05_setup.py), which sets the speed to 115200 and the Bluetooth name to `GNSS-ZED-F9P`. Then power off and remove the wire.
+
+To install:
+
+1. Flash [MicroPython for the Raspberry Pi Pico](https://micropython.org/download/RPI_PICO/): hold BOOTSEL, plug in USB and copy the `.uf2` file to the drive that appears.
+2. Copy the program, for example with [mpremote](https://docs.micropython.org/en/latest/reference/mpremote.html) or Thonny:
+
+```sh
+mpremote run firmware/hc05_setup.py     # once, with KEY connected to 3.3V
+mpremote cp firmware/main.py :main.py   # starts automatically at power-on
+```
+
+The speeds are at the top of `main.py` (`GNSS_BAUD_RATE`, `BLUETOOTH_BAUD_RATE`), if you prefer others.
+
 ## Ordering the PCB
 
 1. Zip the contents of the [`gerber`](gerber) folder.
@@ -204,6 +228,7 @@ Power path:
 
 ```
 ├── easyeda/          GPS.json (schematic) and PCB_GPS.json (PCB), EasyEDA Standard files
+├── firmware/         main.py (Bluetooth bridge) and hc05_setup.py, MicroPython for the Pico
 ├── gerber/           Gerber and drill files for ordering the PCB
 ├── tools/            widen-thermal-relief.py
 ├── images/

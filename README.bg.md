@@ -23,6 +23,7 @@
 - [Части](#части)
 - [Платката](#платката)
 - [Свързване](#свързване)
+- [Софтуер](#софтуер)
 - [Поръчка на платката](#поръчка-на-платката)
 - [Подробности за частите](#подробности-за-частите)
 - [Структура на хранилището](#структура-на-хранилището)
@@ -157,6 +158,29 @@ python3 tools/widen-thermal-relief.py easyeda/PCB_GPS.json gerber
 | `SWITCH` | DC-DC `VIN+` |
 | HC-05 извод 34 (KEY) | площадка `KEY` |
 
+## Софтуер
+
+[`firmware/main.py`](firmware/main.py) е програма на MicroPython за Pico, която превръща платката в Bluetooth GNSS приемник. Препраща всичко, което ZED-F9P изпраща (NMEA, UBX), към HC-05, а всичко, което пристига по Bluetooth (RTCM корекции, UBX команди), обратно към приемника. Така приложение на телефона, например SW Maps или Lefebure NTRIP Client, може да го ползва като Bluetooth GPS и да му праща NTRIP корекции за RTK. Светодиодът на Pico мига, докато минават данни.
+
+> Софтуерът е написан през 2026 г. за тази платка и е проверен със симулация, но още не и на истински хардуер.
+
+Двете серийни връзки работят на **115200 бода**. Модулите идват с други скорости, затова ги настройте веднъж:
+
+1. **ZED-F9P:** в u-center задайте 115200 бода за UART1 и запишете настройките в приемника.
+2. **HC-05:** при изключена платка свържете площадката `KEY` с площадката `3.3V` с проводник и включете; HC-05 тръгва в режим за AT команди. Пуснете [`firmware/hc05_setup.py`](firmware/hc05_setup.py), който задава скорост 115200 и Bluetooth име `GNSS-ZED-F9P`. После изключете и махнете проводника.
+
+Инсталиране:
+
+1. Запишете [MicroPython за Raspberry Pi Pico](https://micropython.org/download/RPI_PICO/): задръжте BOOTSEL, включете USB кабела и копирайте файла `.uf2` на устройството, което се появи.
+2. Копирайте програмата, например с [mpremote](https://docs.micropython.org/en/latest/reference/mpremote.html) или Thonny:
+
+```sh
+mpremote run firmware/hc05_setup.py     # веднъж, с KEY свързан към 3.3V
+mpremote cp firmware/main.py :main.py   # стартира сам при включване
+```
+
+Скоростите са в началото на `main.py` (`GNSS_BAUD_RATE`, `BLUETOOTH_BAUD_RATE`), ако предпочитате други.
+
 ## Поръчка на платката
 
 1. Архивирайте в zip съдържанието на папката [`gerber`](gerber).
@@ -204,6 +228,7 @@ python3 tools/widen-thermal-relief.py easyeda/PCB_GPS.json gerber
 
 ```
 ├── easyeda/          GPS.json (схема) и PCB_GPS.json (платка), файлове от EasyEDA Standard
+├── firmware/         main.py (Bluetooth мост) и hc05_setup.py, MicroPython за Pico
 ├── gerber/           Gerber файлове и файлове за пробиване за поръчка на платката
 ├── tools/            widen-thermal-relief.py
 ├── images/
